@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <title>Eidi, Please ✨</title>
+  <meta name="description" content="A little Eid love, one Eidi at a time.">
+  <style>
+    :root{--bg:#0e0f0d;--panel:#171915;--gold:#e7c77d;--muted:#b9b8ae;--line:#34352d}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#39301b 0%,transparent 48%),var(--bg);color:#f7f3e9;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;display:flex;justify-content:center;padding:26px 15px 40px}
+    .wrap{width:100%;max-width:490px}
+    .top{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 25px}
+    .brand{font-size:13px;letter-spacing:.19em;font-weight:800;color:var(--gold)}
+    .status{font-size:11px;border:1px solid #536347;color:#c8e4ae;border-radius:99px;padding:7px 10px}
+    .hero{text-align:center;padding:14px 4px 20px}
+    .moon{font-size:43px;filter:drop-shadow(0 0 20px #c89d4d66)}
+    h1{font-family:Georgia,serif;font-size:clamp(38px,10vw,54px);line-height:1.03;font-weight:500;margin:14px 0 9px;letter-spacing:-.04em}
+    h1 span{color:var(--gold);font-style:italic}
+    .sub{color:var(--muted);font-size:14px;line-height:1.6;max-width:330px;margin:0 auto}
+    .card{background:linear-gradient(145deg,#1b1d17,#141510);border:1px solid var(--line);border-radius:23px;padding:21px;margin-top:18px;box-shadow:0 20px 65px #0005}
+    .label{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:13px}
+    .amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+    button{font:inherit;cursor:pointer}
+    .amount{background:#22251d;border:1px solid #3b3e32;color:#f7f3e9;border-radius:13px;padding:13px 5px;font-weight:700;transition:.15s}
+    .amount.active{background:#3a321e;border-color:var(--gold);color:#f6d995;box-shadow:inset 0 0 0 1px #e7c77d33}
+    .custom{width:100%;margin-top:12px;background:#10110e;border:1px solid #3b3e32;border-radius:12px;padding:13px 14px;color:#fff;font:inherit;outline:none}
+    .custom:focus{border-color:var(--gold)}
+    .paybox{display:grid;grid-template-columns:1fr 130px;gap:16px;align-items:center}
+    .payamount{font-family:Georgia,serif;font-size:35px;color:var(--gold);margin:2px 0 8px}
+    .upi{font-size:13px;color:#eee;word-break:break-all;margin-bottom:13px}
+    .small{font-size:11px;color:var(--muted);line-height:1.5}
+    .qrwrap{background:#fff;border-radius:13px;padding:9px;width:130px;height:130px;display:flex;align-items:center;justify-content:center}
+    #qrcode img,#qrcode canvas{width:112px!important;height:112px!important;display:block}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+    .primary,.secondary{border-radius:13px;padding:14px 10px;font-weight:800}
+    .primary{background:var(--gold);color:#17140d;border:0}
+    .secondary{background:#24261f;color:#f6e8c6;border:1px solid #4a493b}
+    .note{text-align:center;color:var(--muted);font-size:12px;line-height:1.6;margin:18px 8px 0}
+    .footer{text-align:center;color:#77796f;font-size:11px;margin-top:27px}
+    .toast{height:18px;text-align:center;color:#d8c28c;font-size:12px;margin-top:9px}
+    @media(max-width:380px){.paybox{grid-template-columns:1fr 108px}.qrwrap{width:108px;height:108px}#qrcode img,#qrcode canvas{width:90px!important;height:90px!important}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand">EIDI '26 ✦</div>
+      <div class="status">Eidi season is open</div>
+    </header>
+
+    <section class="hero">
+      <div class="moon">☾</div>
+      <h1>Eid Mubarak!<br><span>Send some Eidi.</span></h1>
+      <p class="sub">Your duas mean the world. A little Eidi would also mean the world. Just saying. 🌙</p>
+    </section>
+
+    <section class="card">
+      <div class="label">Choose your Eidi amount</div>
+      <div class="amounts" id="amounts">
+        <button class="amount" data-amount="101">₹101</button>
+        <button class="amount active" data-amount="251">₹251</button>
+        <button class="amount" data-amount="501">₹501</button>
+        <button class="amount" data-amount="1001">₹1,001</button>
+        <button class="amount" data-amount="2001">₹2,001</button>
+        <button class="amount" data-amount="0">Custom</button>
+      </div>
+      <input class="custom" id="customAmount" type="number" min="1" max="100000" step="1" placeholder="Enter custom amount (₹)" inputmode="numeric" hidden>
+    </section>
+
+    <section class="card">
+      <div class="label">Scan to send Eidi</div>
+      <div class="paybox">
+        <div>
+          <div class="payamount" id="displayAmount">₹251</div>
+          <div class="upi" id="upiText">brokeminhaz@yesfam</div>
+          <div class="small">Open your UPI app and approve the payment there.</div>
+        </div>
+        <div class="qrwrap"><div id="qrcode" aria-label="UPI payment QR code"></div></div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="payBtn">Open UPI app ↗</button>
+        <button class="secondary" id="copyBtn">Copy UPI ID</button>
+      </div>
+      <div class="toast" id="toast" aria-live="polite"></div>
+    </section>
+
+    <p class="note">No pressure, just family tradition. Please double-check the UPI ID and amount in your payment app before sending.</p>
+    <footer class="footer">Made with ✦ and shameless Eidi enthusiasm.</footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    const VPA = "brokeminhaz@yesfam";
+    const PAYEE = "Eidi";
+    let amount = 251;
+    const qr = document.getElementById("qrcode");
+    const amountText = document.getElementById("displayAmount");
+    const customInput = document.getElementById("customAmount");
+    const toast = document.getElementById("toast");
+
+    function upiLink() {
+      const params = new URLSearchParams({pa:VPA, pn:PAYEE, am:String(amount), cu:"INR", tn:"Eidi"});
+      return "upi://pay?" + params.toString();
+    }
+    function renderQR() {
+      amountText.textContent = "₹" + amount.toLocaleString("en-IN");
+      qr.innerHTML = "";
+      if (window.QRCode) {
+        new QRCode(qr, {text:upiLink(), width:112, height:112, colorDark:"#111111", colorLight:"#ffffff", correctLevel:QRCode.CorrectLevel.H});
+      } else {
+        qr.textContent = "QR unavailable. Use Open UPI app.";
+        qr.style.color = "#111";
+        qr.style.fontSize = "10px";
+      }
+    }
+    document.querySelectorAll(".amount").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".amount").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (btn.dataset.amount === "0") {
+        customInput.hidden = false;
+        customInput.focus();
+        if (customInput.value && Number(customInput.value) > 0) amount = Math.floor(Number(customInput.value));
+      } else {
+        customInput.hidden = true;
+        amount = Number(btn.dataset.amount);
+      }
+      renderQR();
+    }));
+    customInput.addEventListener("input", () => {
+      const value = Math.floor(Number(customInput.value));
+      if (value > 0 && value <= 100000) { amount = value; renderQR(); }
+    });
+    document.getElementById("payBtn").addEventListener("click", () => {
+      if (!(amount > 0 && amount <= 100000)) { toast.textContent = "Enter a valid amount first."; return; }
+      window.location.href = upiLink();
+    });
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(VPA); toast.textContent = "UPI ID copied."; }
+      catch(e) { toast.textContent = "UPI ID: " + VPA; }
+    });
+    renderQR();
+  </script>
+</body>
+</html>
