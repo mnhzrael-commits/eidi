@@ -81,7 +81,13 @@
       </div>
       <div class="actions">
         <button class="primary" id="payBtn">Open UPI app ↗</button>
-        <button class="secondary" id="copyBtn">Copy UPI ID</button>
+        <form>
+  <script
+    src="https://checkout.razorpay.com/v1/payment-button.js"
+    data-payment_button_id="pl_UGaJQYIoyrGiNs"
+    async>
+  </script>
+</form>
       </div>
       <div class="toast" id="toast" aria-live="polite"></div>
     </section>
@@ -135,10 +141,6 @@
     document.getElementById("payBtn").addEventListener("click", () => {
       if (!(amount > 0 && amount <= 100000)) { toast.textContent = "Enter a valid amount first."; return; }
       window.location.href = upiLink();
-    });
-    document.getElementById("copyBtn").addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(VPA); toast.textContent = "UPI ID copied."; }
-      catch(e) { toast.textContent = "UPI ID: " + VPA; }
     });
     renderQR();
   </script>
